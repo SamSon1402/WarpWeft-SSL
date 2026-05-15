@@ -8,6 +8,10 @@ Self-supervised fabric anomaly detection via masked-autoencoder reconstruction. 
 
 ## What this project demonstrates
 
+<img width="1185" height="868" alt="image" src="https://github.com/user-attachments/assets/54e08a7f-623a-46a2-8db2-ca81dbc76eda" />
+<img width="1367" height="270" alt="image" src="https://github.com/user-attachments/assets/c98d07dc-73be-46ca-8809-228c960b2ab7" />
+
+
 Apollo Plus / GoldenEye are explicit about it on their site: they are *the only AI defect-detection solution running fully unsupervised*. Every other vendor in the textile QC space (Cognex, MVTec halcon-based stacks, etc.) needs labels. That is the moat.
 
 WarpWeft-SSL is one concrete way to make good on that promise:
