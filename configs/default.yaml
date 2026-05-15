@@ -1,0 +1,45 @@
+# WarpWeft-SSL · default config
+
+model:
+  img_size: 192
+  patch_size: 16
+  in_channels: 3
+
+  encoder:
+    dim: 384
+    depth: 6
+    heads: 6
+    mlp_ratio: 4.0
+
+  decoder:
+    dim: 192
+    depth: 4
+    heads: 6
+    mlp_ratio: 4.0
+
+  mask_ratio: 0.75
+  norm_pix_loss: true        # normalise target patches per-patch (MAE paper)
+
+data:
+  img_size: [192, 192]
+
+train:
+  epochs: 20
+  batch_size: 16
+  lr: 1.5e-4
+  weight_decay: 0.05
+  warmup_epochs: 2
+  amp: true
+  grad_clip: 1.0
+  log_every: 10
+
+anomaly:
+  n_mc_passes: 8             # K — number of Monte-Carlo masked passes
+  mask_ratio: 0.75           # at inference, same as training
+  smooth_kernel: 5           # median-blur smoothing on the final heatmap
+  upsample_mode: bilinear
+
+evaluation:
+  # Threshold calibration is done on a validation split — quantile of the
+  # anomaly score distribution over normal images.
+  threshold_quantile: 0.99
